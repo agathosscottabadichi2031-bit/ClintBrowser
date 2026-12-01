@@ -254,17 +254,17 @@ private fun TranslateBarContent(
         modifier = Modifier
             .fillMaxWidth()
             .widthIn(max = TranslateBarMaxWidth)
-            .graphicsLayer {
+                        .graphicsLayer {
                 translationY = dragOffset
-                alpha = 1f - (-dragOffset / (dismissThresholdPx * 2f)).coerceIn(0f, 0.6f)
+                alpha = 1f - (dragOffset / (dismissThresholdPx * 2f)).coerceIn(0f, 0.6f)
             }
             .draggable(
                 orientation = Orientation.Vertical,
-                state = rememberDraggableState { delta -> dragOffset = (dragOffset + delta).coerceAtMost(0f) },
+                state = rememberDraggableState { delta -> dragOffset = (dragOffset + delta).coerceAtLeast(0f) },
                 onDragStarted = { dragging = true },
                 onDragStopped = {
                     dragging = false
-                    if (dragOffset <= -dismissThresholdPx) {
+                    if (dragOffset >= dismissThresholdPx) {
                         onDismiss()
                     } else {
                         androidx.compose.animation.core.animate(dragOffset, 0f, animationSpec = tween(180)) { value, _ -> dragOffset = value }
