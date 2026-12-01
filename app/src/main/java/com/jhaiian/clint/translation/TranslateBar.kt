@@ -113,8 +113,8 @@ internal fun TranslateBar(
 
     AnimatedVisibility(
         visible = visible && request != null,
-        enter = slideInVertically(tween(220)) { -it } + fadeIn(tween(220)),
-        exit = slideOutVertically(tween(180)) { -it } + fadeOut(tween(180)),
+        enter = slideInVertically(tween(220)) { it } + fadeIn(tween(220)),
+        exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(180)),
         modifier = modifier
     ) {
         val current = request ?: lastRequest
